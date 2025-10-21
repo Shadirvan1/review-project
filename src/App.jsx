@@ -27,9 +27,11 @@ return(
   className="border"
   
   onClick={()=>{
+    if(data.trim().length === 0 )return
     if(isEdit !== null){
       dispatch(change({index:isEdit, newValue:data})),setData(""),setisEdit(null)}
       else{
+        if(data.trim().length === 0 )return
   dispatch(add({id:Date.now(),todo:data})),setData("")}
 
 
