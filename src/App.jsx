@@ -1,32 +1,57 @@
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Fetch } from "./api";
-import { useEffect, useState } from "react";
-import { increment,decrement,edit } from "./appReducer";
+import { add,remove,change } from "./appReducer";
+export default function TodoApp(){
+  const todos = useSelector((state)=>state.todo.todo)
+const dispatch =useDispatch()
+const [data,setData]=useState("")
+const [isEdit,setisEdit]=useState(null)
 
-import { selectComplete } from "./appReducer";
+const handleEdit = (index)=>{
+  setisEdit(index)
+
+setData(todos[index].todo)
+
+}
+
+return(
+  <>
+
+  <input type="text" 
+  className="border"
+  value={data}
+  onChange={(e)=>setData(e.target.value)}
+  />
+      
+  <button
+  className="border"
+  
+  onClick={()=>{
+    if(isEdit !== null){
+      dispatch(change({index:isEdit, newValue:data})),setData(""),setisEdit(null)}
+      else{
+  dispatch(add({id:Date.now(),todo:data})),setData("")}
 
 
+}
 
-export default function App() {
-  const dispatch = useDispatch();
-
-
+    }
 
 
-  useEffect(() => {
-    dispatch(Fetch());
-  }, []);
-  const counter = useSelector((state)=>state.counter.value)
-  const data = useSelector((state)=>state.users.data)
-  const datas = useSelector(selectComplete)
-  console.log(counter);
-  console.log(datas)
-  return (
-    <>
-    <h1>{counter}</h1>
-    <button className="border" onClick={()=>dispatch(increment())}>+</button>
-    <button className="border" onClick={()=>dispatch(decrement())}>+</button>
-   {data.map((item)=><h4 key={item.id}>{item.name}<input onClick={()=>dispatch(edit(item.id))}  checked={item.complete} type="radio" /></h4>)}
-    </>
-  );
+    
+    
+    >{isEdit !== null ? "edit" : "Add"}</button>
+{
+  todos.map((item,index)=><h5 key={item.id}>{item.todo}
+  <button onClick={()=>handleEdit(index)}
+  className="border m-10"
+  >edit</button>
+  
+  <button 
+  className="border m-10"
+  
+  onClick={()=>dispatch(remove(index))}>remove</button></h5>)
+}
+</>
+)
 }
