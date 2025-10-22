@@ -1,30 +1,31 @@
-import {configureStore, createSlice} from "@reduxjs/toolkit";
-import logger from "redux-logger"
-const todoApp = createSlice({
-  name:"todo",
-  initialState:{todo:[]},
-  reducers:{
+import {configureStore, createSlice} from "@reduxjs/toolkit"
 
-    add:(state,action)=>{state.todo.push(action.payload)},
-    remove:(state,action)=>{state.todo  = state.todo.filter((item,index)=>index !== action.payload)},
-   change:(state,action)=>{
-const {index , newValue}=action.payload;
-if(state.todo[index]){
-  state.todo[index].todo = newValue;
+const todo=createSlice({
+name:"todo",
+initialState:{todo:[]},
+reducers:{
+  add:(state,action)=>{
+    
+   state.todo.push(action.payload)
+
+  },
+edit: (state, action) => {
+      const { id, newTodo } = action.payload;
+      const item = state.todo.find((t) => t.id === id);
+      if (item) item.todo = newTodo;
+    },
+    remove:(state,action)=>{
+   
+     state.todo =  state.todo.filter((item)=>item.id !== action.payload ) 
+    }
+    
+  },
 }
 
-
-
-   }
-  }
-}) 
-export const {add,remove,change}=todoApp.actions
+)
+export const {add , edit,remove}=todo.actions
 
 const store = configureStore({
-  reducer:{
-    todo:todoApp.reducer
-  },
-  middleware:(middleware)=>middleware().concat(logger)
-
-  })
-  export default store;
+reducer:{todo:todo.reducer}
+})
+export default store;
