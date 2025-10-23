@@ -14,8 +14,8 @@ edit: (state, action) => {
       const item = state.todo.find((t) => t.id === id);
       if (item) item.todo = newTodo;
     },
+    
     remove:(state,action)=>{
-   
      state.todo =  state.todo.filter((item)=>item.id !== action.payload ) 
     }
     
